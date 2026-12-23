@@ -1,0 +1,23 @@
+<Application x:Class="LiangYiLiang.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <FontFamily x:Key="UiFont">Microsoft YaHei UI, Segoe UI</FontFamily>
+            <FontFamily x:Key="IconFont">Segoe MDL2 Assets</FontFamily>
+            <SolidColorBrush x:Key="InkBrush" Color="#20302F" />
+            <SolidColorBrush x:Key="MutedBrush" Color="#687975" />
+            <SolidColorBrush x:Key="AccentBrush" Color="#E0855B" />
+            <SolidColorBrush x:Key="AccentDarkBrush" Color="#B96139" />
+            <SolidColorBrush x:Key="TealBrush" Color="#1C6B66" />
+            <SolidColorBrush x:Key="PageBrush" Color="#F5F6F3" />
+            <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="DividerBrush" Color="#E2E7E3" />
+            <SolidColorBrush x:Key="GlassLineBrush" Color="#D5DEDA" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

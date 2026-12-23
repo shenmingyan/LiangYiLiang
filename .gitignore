@@ -1,0 +1,20 @@
+# Build output
+**/bin/
+**/obj/
+artifacts/
+
+# Local toolchain, test caches and packaged binaries
+.dotnet/
+.tools/
+.testdata/
+.vs/
+*.user
+*.suo
+recovered-screenshots/
+recovered-screenshots.zip
+LiangYiLiang-Setup-*.exe
+LiangYiLiang-Setup-*.sha256.txt
+
+# OS files
+.DS_Store
+Thumbs.db

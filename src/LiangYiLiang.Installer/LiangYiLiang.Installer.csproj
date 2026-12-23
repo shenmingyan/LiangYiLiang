@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>LiangYiLiang-Setup</AssemblyName>
+    <RootNamespace>LiangYiLiang.Installer</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Version>0.4.2</Version>
+    <FileVersion>0.4.2.0</FileVersion>
+    <Product>LiangYiLiang 安装程序</Product>
+    <AssemblyTitle>LiangYiLiang 安装程序</AssemblyTitle>
+    <Description>安装或更新 LiangYiLiang。可选择安装位置，并可从开始菜单或 Windows 设置中卸载。</Description>
+    <Company>LiangYiLiang contributors</Company>
+    <Copyright>Based on Tendedero © 2026 Alejandro Buján (MIT)</Copyright>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <NoWarn>$(NoWarn);WFO0003;CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\LiangYiLiang.App\Setup\*.cs" Link="Setup\%(Filename)%(Extension)" />
+    <Resource Include="Assets\app.png" />
+    <EmbeddedResource Include="..\..\artifacts\installer\payload.zip" LogicalName="payload.zip"
+                      Condition="Exists('..\..\artifacts\installer\payload.zip')" />
+  </ItemGroup>
+</Project>

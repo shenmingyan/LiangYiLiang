@@ -1,0 +1,22 @@
+<Window x:Class="LiangYiLiang.App.Views.TrayMenuWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LiangYiLiang" Width="340" SizeToContent="Height" MaxHeight="780"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
+        ShowInTaskbar="False" Topmost="True" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        FontFamily="{StaticResource UiFont}">
+    <Grid>
+        <Grid x:Name="Root" Margin="12">
+            <Border x:Name="Card" CornerRadius="20" Background="#FCFCFF" BorderBrush="#F2F0FF"
+                    BorderThickness="1.2" Padding="6,7,6,7">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="30" ShadowDepth="8" Opacity="0.25" Color="#1F1F3B" />
+                </Border.Effect>
+                <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                    <StackPanel x:Name="ItemsHost" Width="304" />
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

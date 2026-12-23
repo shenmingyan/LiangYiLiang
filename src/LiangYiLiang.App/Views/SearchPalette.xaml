@@ -1,0 +1,78 @@
+<Window x:Class="LiangYiLiang.App.Views.SearchPalette"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="搜索晾衣绳" Width="660" SizeToContent="Height" MaxHeight="620"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
+        WindowStartupLocation="Manual" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        FontFamily="{StaticResource UiFont}">
+    <Border x:Name="Surface" Margin="12" CornerRadius="18" Background="#FCFDFC"
+            BorderBrush="#D5DFDB" BorderThickness="1" Padding="16,15,16,12">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="28" ShadowDepth="8" Opacity="0.25"
+                              Direction="270" RenderingBias="Performance" />
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="&#xE721;" FontFamily="{StaticResource IconFont}"
+                           FontSize="18" Foreground="#1C6B66" VerticalAlignment="Center"
+                           Margin="3,0,12,0" />
+                <Border Grid.Column="1" Background="#EFF4F1" BorderBrush="#D8E3DE"
+                        BorderThickness="1" CornerRadius="12" Height="42">
+                    <Grid>
+                        <TextBox x:Name="QueryBox" Background="Transparent" BorderThickness="0"
+                                 Foreground="#20302F" FontFamily="{StaticResource UiFont}" FontSize="15.5"
+                                 Padding="12,0,10,0" VerticalContentAlignment="Center"
+                                 CaretBrush="#D9774C" SelectionBrush="#99E0855B" />
+                        <TextBlock x:Name="Placeholder" Text="搜索截图 OCR 文字、文本和链接…"
+                                   Foreground="#8B9995" FontSize="15" IsHitTestVisible="False"
+                                   VerticalAlignment="Center" Margin="14,0,0,0" />
+                    </Grid>
+                </Border>
+                <Border Grid.Column="2" Background="#F2F5F3" CornerRadius="7" Padding="8,4"
+                        Margin="9,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Esc" FontSize="10.5" Foreground="#687975"
+                               FontFamily="Segoe UI" />
+                </Border>
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="4,10,4,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="CountText" Grid.Column="0" FontSize="11.5" Foreground="#657671" />
+                <TextBlock x:Name="OcrText" Grid.Column="1" FontSize="11" Foreground="#758782"
+                           Margin="10,0,0,0" TextTrimming="CharacterEllipsis" />
+            </Grid>
+
+            <ScrollViewer x:Name="ResultScroll" Grid.Row="2" MaxHeight="385" Margin="0,9,0,0"
+                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          Focusable="False" PanningMode="VerticalOnly">
+                <StackPanel x:Name="ResultsPanel" />
+            </ScrollViewer>
+
+            <Border Grid.Row="3" Height="1" Background="#E6ECE8" Margin="2,10,2,8" />
+
+            <Grid Grid.Row="4" Margin="3,0,3,0">
+                <TextBlock Text="输入即搜索 · Enter 复制第一项 · 文字与链接直接搜索，截图搜索 OCR 文字"
+                           FontSize="10.5" Foreground="#8A9894" />
+                <TextBlock Text="本地离线" HorizontalAlignment="Right" FontSize="10.5"
+                           Foreground="#8A9894" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

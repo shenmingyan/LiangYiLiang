@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>LiangYiLiang</AssemblyName>
+    <RootNamespace>LiangYiLiang.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
+    <PlatformTarget>x64</PlatformTarget>
+    <Version>0.4.2</Version>
+    <FileVersion>0.4.2.0</FileVersion>
+    <Product>LiangYiLiang</Product>
+    <AssemblyTitle>LiangYiLiang</AssemblyTitle>
+    <Description>把截图和复制的内容先挂起来，要用时再拿。基于 Tendedero 的 Windows 原生重写。</Description>
+    <Company>LiangYiLiang contributors</Company>
+    <Copyright>Based on Tendedero © 2026 Alejandro Buján (MIT)</Copyright>
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LiangYiLiang.Core\LiangYiLiang.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\assets\app.ico" Link="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Resource Include="Assets\app.png" />
+    <Content Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\NOTICE.md" Link="NOTICE.md" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\NOTICE.md')" />
+    <Content Include="..\..\QUICKSTART.txt" Link="QUICKSTART.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\third_party\dotnet\dotnet-LICENSE.txt" Link="THIRD-PARTY-LICENSES\dotnet-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\third_party\dotnet\dotnet-ThirdPartyNotices.txt" Link="THIRD-PARTY-LICENSES\dotnet-ThirdPartyNotices.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,33 @@
+<Window x:Class="LiangYiLiang.App.Views.TextEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="编辑文本" Width="560" Height="410" MinWidth="440" MinHeight="320"
+        WindowStartupLocation="CenterScreen" Topmost="True" ShowInTaskbar="False"
+        Background="#F6F7F4" FontFamily="{StaticResource UiFont}"
+        Icon="pack://application:,,,/Assets/app.png">
+    <Grid Margin="22,18,22,18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock x:Name="Heading" Grid.Row="0" Text="编辑文本" FontSize="19" FontWeight="SemiBold"
+                   Foreground="{StaticResource InkBrush}" />
+        <TextBlock x:Name="Subheading" Grid.Row="1" Text="修改后保存，晾衣绳上的搜索会立即使用新内容。"
+                   Margin="0,5,0,12" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+        <TextBox x:Name="Editor" Grid.Row="2" FontSize="14" Padding="12,10" TextWrapping="Wrap"
+                 AcceptsReturn="True" AcceptsTab="False" VerticalScrollBarVisibility="Auto"
+                 Background="White" Foreground="#20302F" BorderBrush="#C8D4CF" BorderThickness="1"
+                 SpellCheck.IsEnabled="False" />
+        <TextBlock x:Name="ErrorText" Grid.Row="3" Margin="0,8,0,0" FontSize="12"
+                   Foreground="#B24B35" TextWrapping="Wrap" Visibility="Collapsed" />
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="取消" Style="{StaticResource SecondaryButton}" Width="88" Margin="0,0,9,0"
+                    IsCancel="True" Click="Cancel_Click" />
+            <Button Content="保存" Style="{StaticResource PrimaryButton}" Width="98"
+                    IsDefault="True" Click="Save_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
